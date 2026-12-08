@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\geq 1$, every $n$-dimensional simple evolution algebra $A$ over $\\mathbb{C}$",
+      "id": "positive-complex-dimension",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n    (∀ (A : Type) [AddCommGroup A] [Module ℂ A] [FiniteDimensional ℂ A]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An evolution algebra has a commutative complex-bilinear product and a basis $(e_i)$ with $e_i e_j=0$ for $i\\ne j$.",
+      "id": "evolution-product",
+      "lean_fragment": "(ι : Type) [Fintype ι] (μ : A →ₗ[ℂ] A →ₗ[ℂ] A) (b : Module.Basis ι ℂ A),\n      Module.finrank ℂ A = n →\n      (∀ i j, i ≠ j → μ (b i) (b j) = 0) →\n      (∀ x y, μ x y = μ y x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Simplicity means the complex span $A^2$ of all products is nonzero",
+      "id": "nonzero-square",
+      "lean_fragment": "productSpan μ ≠ ⊥ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here ideals range over all complex-linear subspaces closed under multiplication on both sides by arbitrary elements of $A$.",
+      "id": "all-two-sided-ideals",
+      "lean_fragment": "∀ I : Submodule ℂ A,\n      (∀ x ∈ I, ∀ y, μ x y ∈ I ∧ μ y x ∈ I) → I = ⊥ ∨ I = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The full group $\\operatorname{Aut}(A)$ consists of all complex-linear bijections $f:A\\to A$ with $f(xy)=f(x)f(y)$ for all $x,y\\in A$.",
+      "id": "full-automorphism-group",
+      "lean_fragment": "{f : A ≃ₗ[ℂ] A // ∀ x y, f (μ x y) = μ (f x) (f y)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has a finite automorphism group",
+      "id": "finiteness",
+      "lean_fragment": "Finite (KMVConjecture4.Aut μ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|\\operatorname{Aut}(A)|\\leq \\max\\{n!,\\,n(2^n-1)\\}.$$",
+      "id": "sharp-upper-bound",
+      "lean_fragment": "Nat.card (KMVConjecture4.Aut μ) ≤ max n.factorial (n * (2 ^ n - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each such $n$ there exists an $n$-dimensional simple evolution algebra over $\\mathbb{C}$ for which equality holds.",
+      "id": "attainment",
+      "lean_fragment": "(∃ μ : (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ),\n      Module.finrank ℂ (Fin n → ℂ) = n ∧\n      (∀ x y, μ x y = μ y x) ∧\n      (∃ b : Module.Basis (Fin n) ℂ (Fin n → ℂ), ∀ i j, i ≠ j → μ (b i) (b j) = 0) ∧\n      KMVConjecture4.IsSimple μ ∧ Finite (KMVConjecture4.Aut μ) ∧\n        Nat.card (KMVConjecture4.Aut μ) = max n.factorial (n * (2 ^ n - 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-56d7dd86f1e0cabb40165e2685e0a2225fb58dd6",
+  "reading": {
+    "en": {
+      "contribution": "The target states a finite full group and a uniform upper bound for every simple complex evolution algebra of dimension n, with a witness attaining equality in each positive dimension.",
+      "credit": "Ivan Kaygorodov, Cándido Martín González and Antonio Viruel posed Conjecture 4 in arXiv:2610.22248v1, §2.3, p. 28. They describe two attaining families and report a check through dimension four. Cabrera Casado, Siles Molina and Velasco characterize simplicity. Elduque and Labra identify the diagonal kernel. Sriwongsa and Zou identify the cyclic full group and classify the full symmetric group case. TrureTuring PR 22741 supplies the formal solution, checked at 5946c2135a8058501e3e5253290a7f766ae1443c.",
+      "motivation": "Simplicity links the diagonal kernel and the permutation image through the support graph of one algebra. The conjecture asks for the sharp dimension-dependent symmetry bound.",
+      "statement": "For every integer $n\\geq 1$, every $n$-dimensional simple evolution algebra $A$ over $\\mathbb{C}$ has a finite automorphism group and satisfies\n$$|\\operatorname{Aut}(A)|\\leq \\max\\{n!,\\,n(2^n-1)\\}.$$\nFor each such $n$ there exists an $n$-dimensional simple evolution algebra over $\\mathbb{C}$ for which equality holds.",
+      "title": "Kaygorodov–Martín González–Viruel Conjecture 4 on the largest automorphism groups of simple evolution algebras"
+    },
+    "zh": {
+      "contribution": "固定目标要求任意正维数的简单复演化代数具有有限的全自同构群，并要求普遍上界在每个维数都由具体乘法取到。",
+      "credit": "Ivan Kaygorodov、Cándido Martín González 和 Antonio Viruel 在 arXiv:2610.22248v1 第 2.3 节第 28 页提出猜想 4，给出两个取等族并报告四维以内的计算核对。Cabrera Casado、Siles Molina 和 Velasco 给出简单性判据。Elduque 和 Labra 确定对角核。Sriwongsa 和 Zou 给出循环族全群并分类全群为对称群的情形。TrureTuring PR 22741 提供形式化解答，审查固定提交为 5946c2135a8058501e3e5253290a7f766ae1443c。",
+      "motivation": "简单性通过同一代数的乘法支撑图约束对角核和置换像。猜想要求确定每个维数下全自同构群阶的最优界。",
+      "statement": "对每个整数 $n\\geq 1$，复数域 $\\mathbb{C}$ 上任一 $n$ 维简单演化代数 $A$ 的全自同构群均有限，且满足\n$$|\\operatorname{Aut}(A)|\\leq \\max\\{n!,\\,n(2^n-1)\\}.$$\n对每个这样的 $n$，都存在一个 $\\mathbb{C}$ 上的 $n$ 维简单演化代数使等号成立。",
+      "title": "Kaygorodov、Martín González 与 Viruel 的猜想 4（简单演化代数的最大自同构群阶）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-005544-C96E-KMVSimpleEvolutionAutomorphismMaximumConjecture4",
+  "review_scope": {
+    "boundary_cases": "In dimension one the two candidates are both one. A zero-dimensional product has zero square, so the simplicity convention leaves no algebra in that dimension.",
+    "correspondence": {
+      "conclusion": "Every full group is finite and bounded by the displayed maximum. Each n has an actual simple complex algebra with full group order equal to that maximum.",
+      "correspondence": "The universal and existential halves of the Lean target express the upper bound and attainment. Its automorphism subtype gives exactly the complex-linear group of the source.",
+      "definitions": "The natural basis has zero mixed products for a complex bilinear commutative product. Simplicity means a nonzero square and triviality of all complex-linear two-sided ideals.",
+      "hypotheses": "Each n is positive. The universal assertion covers arbitrary n-dimensional complex vector spaces with a finite natural basis and the stated simple multiplication.",
+      "reviewer": "site-review-uNKnbtt-QlaOYaLJuN2nZmvLu3NHbI35SJFhtSLDv2Y",
+      "scope": "The target registers the exact maximum for simple algebras over the complex field. The source credits two families and a finite check. The general formal proof is attributed separately to TrureTuring.",
+      "source_statement": "Conjecture 4 on page 28 specifies the maximum order of the full automorphism group of a simple n-dimensional evolution algebra over the complex field."
+    },
+    "dependencies": "The source definitions and Theorems 4 and 6 are on pages 3 and 4. The frozen target uses Mathlib. The separately pinned TrureTuring result establishes both halves by definitional equality with the frozen proposition.",
+    "domains": "The domain is every positive finite dimension and every simple evolution algebra over the complex field. The attaining witness on Fin n arrow complex has that same dimension.",
+    "nonvacuity": "The cyclic product and the product with structure matrix I plus the all-ones matrix give simple witnesses for every positive dimension, with exact orders n times two to the n minus one and n factorial respectively.",
+    "preparer": "site-publication-56d7dd86f1e0cabb40165e2685e0a2225fb58dd6",
+    "reviewer": "site-review-uNKnbtt-QlaOYaLJuN2nZmvLu3NHbI35SJFhtSLDv2Y",
+    "source_sha256": "aa84e1e4516b4b97c2b932282a852df424206a8aff24f17f17ad88274cbab35e",
+    "target_digest": "9b46eae92cb74ff3aaed79c845fa562302d96eabf7697b3658ef1e45c3c541e7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Kaygorodov",
+      "Cándido Martín González",
+      "Antonio Viruel"
+    ],
+    "locator": "arXiv:2610.22248v1, §2.3, Conjecture 4, p. 28. Definitions and notation in §1.1, pp. 3–4.",
+    "path": "README.md",
+    "prior_credit": "Kaygorodov, Martín González and Viruel give both attaining families and report a computer check through dimension four. Cabrera Casado, Siles Molina and Velasco characterize simplicity by perfection and strong connectivity in finite dimension. Elduque and Labra determine the diagonal kernel and its graph map. Sriwongsa and Zou give the cyclic full group and classify perfect algebras with full group S_n. TrureTuring gives the uniform sharp bound and attainment in SimpleEvolutionAutomorphismMaximum.result at 5946c2135a8058501e3e5253290a7f766ae1443c.",
+    "revision": "56d7dd86f1e0cabb40165e2685e0a2225fb58dd6",
+    "sha256": "aa84e1e4516b4b97c2b932282a852df424206a8aff24f17f17ad88274cbab35e"
+  },
+  "source_digest": "aa84e1e4516b4b97c2b932282a852df424206a8aff24f17f17ad88274cbab35e",
+  "sources": {
+    "README.md": {
+      "sha256": "aa84e1e4516b4b97c2b932282a852df424206a8aff24f17f17ad88274cbab35e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The complex span of all pairwise products in a bilinear algebra. -/\ndef KMVConjecture4.productSpan {A : Type} [AddCommGroup A] [Module ℂ A]\n    (μ : A →ₗ[ℂ] A →ₗ[ℂ] A) : Submodule ℂ A :=\n  Submodule.span ℂ {z | ∃ x y, μ x y = z}\n\n/-- Simplicity means that the square is nonzero and every two-sided ideal is trivial. -/\ndef KMVConjecture4.IsSimple {A : Type} [AddCommGroup A] [Module ℂ A]\n    (μ : A →ₗ[ℂ] A →ₗ[ℂ] A) : Prop :=\n  productSpan μ ≠ ⊥ ∧\n    ∀ I : Submodule ℂ A,\n      (∀ x ∈ I, ∀ y, μ x y ∈ I ∧ μ y x ∈ I) → I = ⊥ ∨ I = ⊤\n\n/-- The carrier of the full group of complex-linear algebra automorphisms. -/\ndef KMVConjecture4.Aut {A : Type} [AddCommGroup A] [Module ℂ A]\n    (μ : A →ₗ[ℂ] A →ₗ[ℂ] A) : Type :=\n  {f : A ≃ₗ[ℂ] A // ∀ x y, f (μ x y) = μ (f x) (f y)}\n\n/-- Kaygorodov–Martín González–Viruel, arXiv:2610.22248v1, §2.3, Conjecture 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (∀ (A : Type) [AddCommGroup A] [Module ℂ A] [FiniteDimensional ℂ A]\n      (ι : Type) [Fintype ι] (μ : A →ₗ[ℂ] A →ₗ[ℂ] A) (b : Module.Basis ι ℂ A),\n      Module.finrank ℂ A = n →\n      (∀ i j, i ≠ j → μ (b i) (b j) = 0) →\n      (∀ x y, μ x y = μ y x) →\n      KMVConjecture4.IsSimple μ →\n      Finite (KMVConjecture4.Aut μ) ∧\n        Nat.card (KMVConjecture4.Aut μ) ≤ max n.factorial (n * (2 ^ n - 1))) ∧\n    (∃ μ : (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ),\n      Module.finrank ℂ (Fin n → ℂ) = n ∧\n      (∀ x y, μ x y = μ y x) ∧\n      (∃ b : Module.Basis (Fin n) ℂ (Fin n → ℂ), ∀ i j, i ≠ j → μ (b i) (b j) = 0) ∧\n      KMVConjecture4.IsSimple μ ∧ Finite (KMVConjecture4.Aut μ) ∧\n        Nat.card (KMVConjecture4.Aut μ) = max n.factorial (n * (2 ^ n - 1)))\n",
+    "state": "preparing",
+    "target_digest": "9b46eae92cb74ff3aaed79c845fa562302d96eabf7697b3658ef1e45c3c541e7"
+  },
+  "target_id": "proposition"
+}
