@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included with maximum one. Dimension zero has a zero square and supplies no simple algebra.",
+      "clause": "positive-complex-dimension",
+      "conclusion": "The bound is required for every such algebra on any carrier and the equality is required in each of the same dimensions.",
+      "definitions": "A complex vector space is an additive commutative group with a complex module structure. Its dimension is the complex finrank.",
+      "dependencies": "A choice of finite basis identifies any n-dimensional complex vector space with the coordinate space used by the witness.",
+      "hypotheses": "The universal clause requires finite dimension and finrank exactly n. The attaining clause also records that same finrank.",
+      "nonvacuity": "For each positive n the cyclic product on the coordinate space gives a simple algebra of dimension n.",
+      "quantifiers": "Every positive natural dimension precedes both the universal bound and the existence of an attaining example in that dimension.",
+      "scope_and_credit": "The field and the fixed positive dimension come from Kaygorodov, Martín González and Viruel, Conjecture 4 on page 28.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension one there are no distinct basis indices. A nonzero square still permits a one-dimensional simple example.",
+      "clause": "evolution-product",
+      "conclusion": "These conditions identify the evolution algebras to which the upper bound applies and among which a maximum is realized.",
+      "definitions": "The curried linear map gives complex linearity in each argument. The natural basis has zero products between distinct basis vectors.",
+      "dependencies": "Section 1.1 on page 3 defines the natural basis. Bilinearity extends the prescribed products on basis pairs to every pair of vectors.",
+      "hypotheses": "The universal clause assumes the mixed product relation and commutativity on every pair of elements. The witness must satisfy both.",
+      "nonvacuity": "The cyclic product and the product with structure matrix I plus the all-ones matrix both meet the natural basis condition.",
+      "quantifiers": "The universal clause allows any complex bilinear product and finite basis. The witness clause supplies a basis for its own product.",
+      "scope_and_credit": "The paper's general commutative algebra convention permits the multiplication of an evolution algebra to be nonassociative and to lack a unit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional algebra with the zero product has zero square. A one-dimensional algebra with basis square equal to the basis vector passes.",
+      "clause": "nonzero-square",
+      "conclusion": "The nonzero-square conjunct is exactly the nonzero multiplication condition in the standard definition of simplicity.",
+      "definitions": "The square of the algebra is the complex submodule spanned by the values mu x y over all pairs of elements x and y.",
+      "dependencies": "The definition is stated in §4 of Cabrera Casado, Siles Molina and Velasco, cited in the survey as reference 22.",
+      "hypotheses": "The square must be nonzero in addition to the condition that every two-sided complex-linear ideal is trivial.",
+      "nonvacuity": "The cyclic witness has basis squares that permute the basis, so its square is the entire nonzero space.",
+      "quantifiers": "The product span uses every pair of elements of the algebra. Its nonvanishing is required for every use of the simplicity predicate.",
+      "scope_and_credit": "This is the standard simplicity condition used in the characterization quoted as Theorem 6 of the survey.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Subspaces need no prescribed basis. In dimension one their only possibilities are zero and the whole space.",
+      "clause": "all-two-sided-ideals",
+      "conclusion": "Every subspace satisfying the ideal condition must equal the zero subspace or the whole space, with zero square separately excluded.",
+      "definitions": "A two-sided ideal is a complex submodule absorbing both products mu x y and mu y x. Bottom and top are the zero and total subspaces.",
+      "dependencies": "For a perfect strongly connected example, propagation along the arrows gives all basis squares, which span the full space.",
+      "hypotheses": "Both closure obligations are present even though the commutativity of the evolution product makes them equivalent.",
+      "nonvacuity": "In a nonzero ideal, multiplying a vector by a basis element with nonzero coordinate yields a basis square up to a nonzero scalar.",
+      "quantifiers": "Every complex-linear subspace I is quantified. Absorption is required for every x in I and every element y of the whole algebra.",
+      "scope_and_credit": "The cited simplicity definition and Corollary 4.10 of Cabrera Casado, Siles Molina and Velasco concern all two-sided ideals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension one a nonzero square forces the scalar of any automorphism to be one, giving the trivial group.",
+      "clause": "full-automorphism-group",
+      "conclusion": "The cardinality measured is the order of the full automorphism group of complex points used in the conjecture.",
+      "definitions": "The subtype consists of linear bijections with multiplication preservation. Its group law is composition of equivalences.",
+      "dependencies": "Section 1.1 distinguishes the affine group scheme from its field-valued points. Elduque and Labra identify the diagonal kernel of the graph map.",
+      "hypotheses": "Automorphisms are complex-linear and invertible, and the equations use the same product in domain and codomain.",
+      "nonvacuity": "The identity linear equivalence preserves the product and belongs to the group of every such algebra.",
+      "quantifiers": "The group carrier includes every complex-linear equivalence satisfying preservation for every ordered pair of algebra elements.",
+      "scope_and_credit": "The source asks for automorphisms over the complex numbers. Diagonal kernel and permutation image are ingredients in bounding this whole group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finiteness includes the one-element group in dimension one and applies equally to the cyclic and complete-support families.",
+      "clause": "finiteness",
+      "conclusion": "The asserted natural cardinalities count actual finite groups throughout. An infinite group's natural cardinality cannot satisfy the target by convention.",
+      "definitions": "Lean's Finite predicate gives a finite carrier for the subtype of multiplication-preserving complex-linear equivalences.",
+      "dependencies": "The square is a nonzero ideal in a simple algebra and hence is the whole space. The survey's Theorem 4 gives finiteness in the perfect case.",
+      "hypotheses": "The universal assertion assumes a positive-dimensional simple evolution algebra with the specified natural basis and product.",
+      "nonvacuity": "Both families have identity automorphisms and finite group order in every positive dimension. The universal clause therefore has instances.",
+      "quantifiers": "Finiteness is asserted for each algebra in the universal clause and also for the product that realizes equality.",
+      "scope_and_credit": "This explicit conjunct records the finite order implicit in Conjecture 4 and the preceding finite-dimensional theory credited to Elduque and Labra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equals 1 both candidates give one. At n equals 4 the cycle gives 60 and the factorial candidate gives 24.",
+      "clause": "sharp-upper-bound",
+      "conclusion": "The inequality gives the upper half of the maximum and its right-hand side uses the same dimension as the quantified algebra.",
+      "definitions": "Nat.card is the full finite group order and max compares the two natural numbers n factorial and n times two to the n minus one.",
+      "dependencies": "The source reports enumeration through dimension four. The pinned TrureTuring proof uses strong connectivity and controls the diagonal kernel and permutation image jointly.",
+      "hypotheses": "The bound uses the dimension n, the natural basis, the multiplication assumptions and simplicity. It is paired with explicit group finiteness.",
+      "nonvacuity": "Each dimension has simple examples, and the attaining clause explicitly forces the upper bound to be best possible.",
+      "quantifiers": "The inequality is universal over every positive n and every simple complex n-dimensional evolution algebra of that dimension.",
+      "scope_and_credit": "The uniform inequality is Conjecture 4 and has a separate formal proof at the pinned TrureTuring declaration. Conjecture 3 instead quantifies over all perfect algebras.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one admits either family since both give order one. The two alternatives for the larger candidate are covered for every positive dimension.",
+      "clause": "attainment",
+      "conclusion": "Its finite full automorphism group has order exactly the maximum of n factorial and n times two to the n minus one.",
+      "definitions": "The witnesses are actual commutative bilinear products with a natural basis, simplicity against all two-sided ideals, and a finite full automorphism group.",
+      "dependencies": "The cyclic support is strongly connected with a permutation structure matrix. The complete support is strongly connected and its structure matrix is invertible over the complex field.",
+      "hypotheses": "The witness must have dimension n and satisfy exactly the algebra and group conditions used by the universal bound.",
+      "nonvacuity": "The cyclic product attains the exponential candidate. The product with structure matrix I plus the all-ones matrix attains the factorial candidate.",
+      "quantifiers": "Within the quantification over every positive n there exists a product on functions from Fin n to the complex field.",
+      "scope_and_credit": "The two families appear in the survey's source and status paragraph. Sriwongsa and Zou give the cyclic full group and the team proof verifies both families in Lean.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c14ad048448683714efa9b9a6ee5f85fbdaac5c574eabf7aaca852382278f3ed",
+  "repository": "lean4human/L4H-20261208-005544-C96E-KMVSimpleEvolutionAutomorphismMaximumConjecture4",
+  "reviewer_operation": "site-review-uNKnbtt-QlaOYaLJuN2nZmvLu3NHbI35SJFhtSLDv2Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the original arXiv v1 conjecture on page 28 against the frozen manuscript and Lean target, with the natural basis and automorphism conventions on page 3 and the cited simplicity definition. The target includes every positive dimension over the complex field, every linear two-sided ideal, finiteness and cardinality of the full group, the stated upper bound and an actual attaining product in each dimension. Both candidate values have simple witness families, and the maximal value is selected in the existential clause.",
+  "source_digest": "aa84e1e4516b4b97c2b932282a852df424206a8aff24f17f17ad88274cbab35e",
+  "target_id": "proposition"
+}
