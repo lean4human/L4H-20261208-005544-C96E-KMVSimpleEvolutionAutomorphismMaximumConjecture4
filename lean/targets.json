@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-005544-C96E-KMVSimpleEvolutionAutomorphismMaximumConjecture4",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\geq 1$, every $n$-dimensional simple evolution algebra $A$ over $\\mathbb{C}$ has a finite automorphism group and satisfies\n$$|\\operatorname{Aut}(A)|\\leq \\max\\{n!,\\,n(2^n-1)\\}.$$\nFor each such $n$ there exists an $n$-dimensional simple evolution algebra over $\\mathbb{C}$ for which equality holds.",
+          "title": "Kaygorodov–Martín González–Viruel Conjecture 4 on the largest automorphism groups of simple evolution algebras",
+          "value": "The maximum gives a sharp dimension-dependent constraint on the symmetry of simple evolution algebras. Its upper bound controls the diagonal kernel and the permutation image of the same algebra, whose sizes both depend on its support."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\geq 1$，复数域 $\\mathbb{C}$ 上任一 $n$ 维简单演化代数 $A$ 的全自同构群均有限，且满足\n$$|\\operatorname{Aut}(A)|\\leq \\max\\{n!,\\,n(2^n-1)\\}.$$\n对每个这样的 $n$，都存在一个 $\\mathbb{C}$ 上的 $n$ 维简单演化代数使等号成立。",
+          "title": "Kaygorodov、Martín González 与 Viruel 的猜想 4（简单演化代数的最大自同构群阶）",
+          "value": "最大值给出简单演化代数对称性关于维数的最佳界。上界需要同时控制同一代数的对角核和置换像，两者的大小都受到乘法支撑图的约束。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2610.22248v1, §2.3, Conjecture 4, p. 28. Definitions and notation in §1.1, pp. 3–4.",
+        "path": "README.md",
+        "prior_credit": "Kaygorodov, Martín González and Viruel give both attaining families and report a computer check through dimension four. Cabrera Casado, Siles Molina and Velasco characterize simplicity by perfection and strong connectivity in finite dimension. Elduque and Labra determine the diagonal kernel and its graph map. Sriwongsa and Zou give the cyclic full group and classify perfect algebras with full group S_n. TrureTuring gives the uniform sharp bound and attainment in SimpleEvolutionAutomorphismMaximum.result at 5946c2135a8058501e3e5253290a7f766ae1443c.",
+        "revision": "56d7dd86f1e0cabb40165e2685e0a2225fb58dd6",
+        "sha256": "aa84e1e4516b4b97c2b932282a852df424206a8aff24f17f17ad88274cbab35e"
+      },
+      "state": "preparing",
+      "target_digest": "9b46eae92cb74ff3aaed79c845fa562302d96eabf7697b3658ef1e45c3c541e7"
+    }
+  }
 }
