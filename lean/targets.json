@@ -24,6 +24,30 @@
           "value": "最大值给出简单演化代数对称性关于维数的最佳界。上界需要同时控制同一代数的对角核和置换像，两者的大小都受到乘法支撑图的约束。"
         }
       },
+      "review": {
+        "boundary_cases": "In dimension one the two candidates are both one. A zero-dimensional product has zero square, so the simplicity convention leaves no algebra in that dimension.",
+        "correspondence": {
+          "conclusion": "Every full group is finite and bounded by the displayed maximum. Each n has an actual simple complex algebra with full group order equal to that maximum.",
+          "correspondence": "The universal and existential halves of the Lean target express the upper bound and attainment. Its automorphism subtype gives exactly the complex-linear group of the source.",
+          "definitions": "The natural basis has zero mixed products for a complex bilinear commutative product. Simplicity means a nonzero square and triviality of all complex-linear two-sided ideals.",
+          "hypotheses": "Each n is positive. The universal assertion covers arbitrary n-dimensional complex vector spaces with a finite natural basis and the stated simple multiplication.",
+          "reviewer": "site-review-uNKnbtt-QlaOYaLJuN2nZmvLu3NHbI35SJFhtSLDv2Y",
+          "scope": "The target registers the exact maximum for simple algebras over the complex field. The source credits two families and a finite check. The general formal proof is attributed separately to TrureTuring.",
+          "source_statement": "Conjecture 4 on page 28 specifies the maximum order of the full automorphism group of a simple n-dimensional evolution algebra over the complex field."
+        },
+        "dependencies": "The source definitions and Theorems 4 and 6 are on pages 3 and 4. The frozen target uses Mathlib. The separately pinned TrureTuring result establishes both halves by definitional equality with the frozen proposition.",
+        "domains": "The domain is every positive finite dimension and every simple evolution algebra over the complex field. The attaining witness on Fin n arrow complex has that same dimension.",
+        "evidence": {
+          "audit_sha256": "8b5fb6512bda127f5a9a1815ce1b0f964fc41615244a5554ebb00acc5ec8d6bb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c14ad048448683714efa9b9a6ee5f85fbdaac5c574eabf7aaca852382278f3ed"
+        },
+        "nonvacuity": "The cyclic product and the product with structure matrix I plus the all-ones matrix give simple witnesses for every positive dimension, with exact orders n times two to the n minus one and n factorial respectively.",
+        "preparer": "site-publication-56d7dd86f1e0cabb40165e2685e0a2225fb58dd6",
+        "reviewer": "site-review-uNKnbtt-QlaOYaLJuN2nZmvLu3NHbI35SJFhtSLDv2Y",
+        "source_sha256": "aa84e1e4516b4b97c2b932282a852df424206a8aff24f17f17ad88274cbab35e",
+        "target_digest": "9b46eae92cb74ff3aaed79c845fa562302d96eabf7697b3658ef1e45c3c541e7"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "56d7dd86f1e0cabb40165e2685e0a2225fb58dd6",
         "sha256": "aa84e1e4516b4b97c2b932282a852df424206a8aff24f17f17ad88274cbab35e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9b46eae92cb74ff3aaed79c845fa562302d96eabf7697b3658ef1e45c3c541e7"
     }
   }
